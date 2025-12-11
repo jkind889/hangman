@@ -28,7 +28,8 @@ class Game
         std::string getWord()
         {
             std::vector<std::string> words = {"labubu","diddyblud","mars","glasses"};
-            
+            int index = rand() % words.size();
+            return words[index];
         }
 
         void drawGame(int attemptsLeft)
