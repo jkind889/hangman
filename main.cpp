@@ -15,7 +15,10 @@ class Game
             secretWord = getWord();
             currentWord = std::string(secretWord.length(),'_');
             attemptsLeft = MAX_ATTEMPTS;
-         
+        }
+
+       void play()
+        {
 
         }
 
@@ -31,6 +34,19 @@ class Game
             int index = rand() % words.size();
             return words[index];
         }
+
+        bool isGuessedLetter(char letter, std::vector<char>&guessedletters)
+        {
+            for(char c : guessedletters)
+            {
+                if(letter == c)
+                {
+                    return true;// letter was found
+                }
+            }
+            return false; // letter not found, will be pushed back into the array
+        }
+
 
         void drawGame(int attemptsLeft)
         {
