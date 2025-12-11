@@ -44,9 +44,24 @@ class Game
                     return true;// letter was found
                 }
             }
-            return false; // letter not found, will be pushed back into the array
+            return false; // letter not found, will be pushed back into the vector
         }
 
+        bool updateWord(char letter)
+        {
+            bool found = false;
+            for(int i = 0;i<secretWord.length();i++)
+            {
+                if(secretWord[i] == letter) // if index == guessed letter
+                {
+                    currentWord[i] = letter;
+                    found = true;
+                }
+
+            }
+            guessedletters.push_back(letter);
+            return found;
+        }
 
         void drawGame(int attemptsLeft)
         {
