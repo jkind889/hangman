@@ -19,7 +19,51 @@ class Game
 
        void play()
         {
+            while(attemptsLeft > 0)
+            {
+                char guess;
+                std::cout<<"Enter a letter " <<'\n';
+                std::cin>>guess;
 
+                if(isalpha(guess))
+                {
+                    if(isGuessedLetter(guess, guessedletters))
+                    {
+                        std::cout << "You've entered this letter already " <<'\n';
+                    }
+                    else
+                    {
+                        bool found = updateWord(guess);
+
+                        if(found)
+                        {
+                            std::cout << "You've entered a correct letter " <<'\n';
+                            displayGameInfo();
+                            if(currentWord == secretWord)
+                            {
+                                std::cout<<"You've guessed the word!" << '\n';
+                                displayGameInfo();
+                            }
+                        }
+                        else
+                        {
+                            std::cout<<"Incorrect guess " << '\n';
+                            attemptsLeft--;
+                            drawGame(attemptsLeft);
+                        }
+                    }
+                }
+                else
+                {
+                    std::cout<<"Enter a valid letter" << '\n';
+                }
+            }
+
+            if(attemptsLeft = 0)
+            {
+                std::cout<<"Thanks for playing" <<'\n';
+                std::cout<<"The word was " << secretWord;
+            }
         }
 
     private:
@@ -65,9 +109,9 @@ class Game
 
         void displayGameInfo()
         {
-            std::cout<<"Word is " <<currentWord;
-            std::cout<<"Attempts left is " << attemptsLeft;
-            std::cout << "Guessed letters ";
+            std::cout<<"Word is " <<currentWord << '\n';
+            std::cout<<"Attempts left is " << attemptsLeft << '\n';
+            std::cout << "Guessed letters " << '\n';
             for(char c: guessedletters)
             {
                 std::cout<<c << " ";
@@ -144,5 +188,5 @@ class Game
 int main()
 {
     Game game;
-    
+    game.play();
 }
