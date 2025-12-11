@@ -63,6 +63,18 @@ class Game
             return found;
         }
 
+        void displayGameInfo()
+        {
+            std::cout<<"Word is " <<currentWord;
+            std::cout<<"Attempts left is " << attemptsLeft;
+            std::cout << "Guessed letters ";
+            for(char c: guessedletters)
+            {
+                std::cout<<c << " ";
+            }
+            std::cout<<'\n';
+        }
+
         void drawGame(int attemptsLeft)
         {
             if(attemptsLeft == 5)
