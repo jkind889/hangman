@@ -1,11 +1,36 @@
 #include <iostream>
 #include <vector>
+#include <ctime>
+#include <cstdlib>
+
+#define MAX_ATTEMPTS 6
 
 class Game
 {
     public:
+        // constructor 
+        Game()
+        {
+            srand(time(0));
+            secretWord = getWord();
+            currentWord = std::string(secretWord.length(),'_');
+            attemptsLeft = MAX_ATTEMPTS;
+         
+
+        }
 
     private:
+        std::vector<char> guessedletters;
+        std::string secretWord;
+        std::string currentWord;
+        int attemptsLeft;
+
+        std::string getWord()
+        {
+            std::vector<std::string> words = {"labubu","diddyblud","mars","glasses"};
+            
+        }
+
         void drawGame(int attemptsLeft)
         {
             if(attemptsLeft == 5)
